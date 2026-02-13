@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Day ❤️</title>
+    <style>
+        body {
+            background-color: #fff0f3;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 320px;
+            z-index: 10;
+        }
+        h1 { color: #ff4d6d; font-size: 22px; }
+        .buttons { margin-top: 20px; position: relative; height: 60px; }
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        #yesBtn { background-color: #ff4d6d; color: white; }
+        #noBtn { 
+            background-color: #adb5bd; 
+            color: white; 
+            position: absolute; 
+            transition: 0.1s;
+        }
+        #gif { width: 100%; border-radius: 15px; }
+        #loveText { display: none; font-size: 35px; color: #ff4d6d; font-weight: bold; margin-top: 20px; }
+        .heart { position: absolute; color: #ff4d6d; top: -10%; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+<audio id="music">
+    <source src="C:\Users\dell\Desktop\rr\Michael Jackson - Heaven Can Wait (Official Audio) [TDVlDUAIz5k].mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <img id="gif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHRjZmdid25ocGZpeHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4ZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif">
+    
+    <div id="contentSection">
+        <h1 id="header">Will you be my Valentine? ❤️</h1>
+        <div class="buttons">
+            <button id="yesBtn" onclick="startLove()">Yes! 😍</button>
+            <button id="noBtn" onmouseover="escape()">No 😢</button>
+        </div>
+    </div>
+
+    <div id="loveText">بحبك ❤️</div>
+</div>
+
+<script>
+    function escape() {
+        const noBtn = document.getElementById('noBtn');
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 100);
+        noBtn.style.position = 'fixed'; 
+        noBtn.style.left = x + 'px';
+        noBtn.style.top = y + 'px';
+    }
+
+    function startLove() {
+        // تشغيل الصوت
+        const audio = document.getElementById('music');
+        audio.play().catch(e => console.log("Audio not found"));
+
+        // إخفاء السؤال والأزرار
+        document.getElementById('contentSection').style.display = 'none';
+        
+        // إظهار كلمة بحبك
+        document.getElementById('loveText').style.display = 'block';
+        
+        // تغيير الصورة (رابط مضمون 100%)
+        document.getElementById('gif').src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHRjZmdid25ocGZpeHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4ZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/MDJ9IbM3vuzY2qEqaK/giphy.gif";
+
+        // مطر القلوب
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }, 300);
+    }
+</script>
+
+</body>
+</html>
